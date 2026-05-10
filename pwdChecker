@@ -1,0 +1,33 @@
+import re
+
+def pwCheck(passwd):
+    errors = []  # A list to store all missing requirements
+    
+    if len(passwd) < 8:
+        errors.append("- Too short! Minimum is 8 characters.")
+    if not re.search('[a-z]', passwd):
+        errors.append("- Must contain at least 1 small letter.")
+    if not re.search('[A-Z]', passwd):
+        errors.append("- Must contain at least 1 capital letter.")
+    if not re.search('[0-9]', passwd):
+        errors.append("- Must contain at least 1 number.")
+    if not re.search('[^a-zA-Z0-9]', passwd):
+        errors.append("- Must contain at least 1 symbol (example: !@#$).")
+        
+    if not errors and len(passwd) < 12:
+        return "Password is secure!", True
+    elif not errors and len(passwd) >= 12:
+        return "Password is secure!\nAnd your password has 12 or more characters. Good job!", True
+    else:
+        # Join all errors into one string with new lines
+        return "Invalid password:\n" + "\n".join(errors), False
+
+print("~~~~ Password Checker ~~~~")
+secure = False
+
+while not secure:
+    user_input = input("\nLet's check your password: ")
+    message, secure = pwCheck(user_input)
+    print(message)
+
+print("\n<3 Password is now good to go! uwu")
